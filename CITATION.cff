@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below, together with the works it builds on (see the README, Cite)."
+title: "slice2ccf: automatic, headless registration of mouse coronal brain sections to the Allen CCFv3"
+type: software
+authors:
+  - family-names: "Sanz Ros"
+    given-names: "Jorge"
+version: "0.5.0"
+date-released: "2026-12-04"
+license: MIT
+repository-code: "https://github.com/jsanzros/slice2ccf"
+keywords:
+  - histology
+  - brain atlas
+  - registration
+  - Allen CCFv3
+  - DAPI
+  - mouse

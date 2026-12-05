@@ -1,0 +1,72 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "slice2ccf"
+dynamic = ["version"]
+description = "Automatic, headless registration of mouse coronal brain sections (DAPI) to the Allen CCFv3: a DAPI segmentation model, pose searches and an atlas fit to the segmented structures"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Jorge Sanz Ros" }]
+keywords = ["histology", "brain atlas", "registration", "Allen CCF", "DAPI", "segmentation", "mouse", "DeepSlice", "QuPath", "ABBA"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Image Processing",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+    "Intended Audience :: Science/Research",
+]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "scikit-image>=0.21",
+    "opencv-python-headless>=4.8",
+    "tifffile>=2023.7",
+    "imagecodecs>=2023.1",
+    "czifile",
+    "pynrrd>=1.0",
+    "pandas>=1.5",
+    "matplotlib>=3.7",
+    "shapely>=2.0",
+    "itk-elastix>=0.20",
+    "roifile>=2024.3.20",
+    "nd2>=0.12",           # Nikon ND2
+    "liffile>=2026.11",    # Leica LIF / LOF
+    "oiffile>=2026.10",    # Olympus / Evident OIB / OIF
+    "torch>=2.4",          # DAPI segmentation model + atlas fit; install the build for your CUDA first (docs/INSTALL.md)
+]
+
+[project.urls]
+Homepage = "https://github.com/jsanzros/slice2ccf"
+Issues = "https://github.com/jsanzros/slice2ccf/issues"
+
+[project.optional-dependencies]
+# DeepSlice (Carey et al. 2023) gives the second starting pose; strongly recommended for hemibrains.
+deepslice = ["DeepSlice>=1.2", "tensorflow>=2.12"]
+# every other format Bio-Formats reads (Evident VSI and OIR, Zeiss ZVI, ...); needs Java 11 or newer
+bioformats = ["bioio>=3.0", "bioio-bioformats>=3.0"]
+# 3DHistech MRXS, Ventana BIF, Hamamatsu VMS (OpenSlide; its binary wheels need glibc 2.28 or newer)
+openslide = ["openslide-python>=1.4", "openslide-bin>=4.0"]
+test = ["pytest>=7"]
+
+[project.scripts]
+slice2ccf = "slice2ccf.cli:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "slice2ccf.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]          # test this checkout even when slice2ccf is installed (editable) from elsewhere
+markers = [
+    "atlas: needs the Allen CCF cache (downloaded on first use)",
+    "slow: takes minutes (synthetic pose search)",
+    "e2e: end-to-end registration of a real section (the demo in examples/, or SLICE2CCF_TEST_IMAGE)",
+    "samples: reads public vendor sample files (downloaded on first use; skipped offline)",
+]
+addopts = "-ra"
